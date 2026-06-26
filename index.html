@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetty Client Dashboard - Experimental Layouts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        /* Custom Scrollbars */
+        .main-page-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .main-page-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-left: 1px solid #e2e8f0;
+        }
+        .main-page-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1; 
+            border-radius: 10px;
+        }
+        .main-page-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8; 
+        }
+
+        /* Extremely Thin Horizontal & Vertical Scrollbar for Tables */
+        .overall-screening-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .overall-screening-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .overall-screening-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+        .overall-screening-scroll::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Tooltip style */
+        .tooltip {
+            position: relative;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 280px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 50;
+            top: 125%;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 11px;
+            font-weight: 400;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.15); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans h-screen flex overflow-hidden">
+
+    <!-- Left Sidebar Navigation -->
+    <div class="w-64 bg-white border-r border-slate-200 flex flex-col z-20 shrink-0 justify-between">
+        <div class="flex flex-col flex-1 min-h-0">
+            <!-- Brand Header -->
+            <div class="h-20 flex items-center px-6 border-b border-slate-100 shrink-0">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-[#2563eb] rounded flex items-center justify-center text-white font-bold text-xs">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm leading-tight text-slate-800">LaSalle</div>
+                        <div class="text-[10px] text-slate-500 font-medium">NETWORK</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Candidate Button -->
+            <div class="p-4 shrink-0">
+                <button class="w-full bg-[#2563eb] hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-full text-sm transition-colors flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Candidate</span>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex-1 overflow-y-auto overall-screening-scroll px-3 py-2 space-y-1">
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-blue-50 text-[#2563eb] font-medium text-sm">
+                    <span>Candidates</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Packages</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Vetty Comply</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Customizations</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Settings</span>
+                </a>
+                
+                <div class="pt-4 pb-2 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Features</div>
+                
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Form I-9 Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Bulk Upload</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors">
+                    <span>Supplies & Shipping</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium text-sm transition-colors leading-tight">
+                    <span>Advanced Candidates Dashboard</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Container Stack -->
+    <div class="flex-1 flex flex-col min-w-0 bg-white main-page-scrollbar" style="overflow-y: scroll !important;">
+        
+        <!-- Main Top Bar with Red Demo Note -->
+        <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-40 shrink-0">
+            <div id="header-title-container" class="flex-1 mr-4">
+                <div id="home-header-title" class="text-xs font-semibold text-red-500 max-w-3xl leading-normal">
+                    Note: The below demo is for reference only. Please ensure all statuses, colors, and UI elements are aligned with the current Client Dashboard design and standards.
+                </div>
+                <div id="candidate-header-title" class="hidden">
+                    <h2 class="text-xl font-bold text-slate-800">Candidate Profile</h2>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6 shrink-0">
+                <button class="relative text-slate-400 hover:text-slate-600 transition-colors">
+                    <i class="fa-regular fa-bell text-xl"></i>
+                    <span class="absolute top-0 right-0 -mt-1 -mr-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="flex items-center space-x-3 border-l border-slate-200 pl-6">
+                    <span class="text-sm font-semibold text-slate-700">Debendu Roy</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Space -->
+        <main class="flex-1 p-8">
+            
+            <!-- Home Directory View -->
+            <div id="home-view" class="max-w-[1400px] mx-auto space-y-6">
+                
+                <!-- Filter Grid Block -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <div class="grid grid-cols-4 gap-4">
+                        <div>
+                            <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Package Filter</label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-white border border-slate-200 rounded text-xs py-2 pl-3 pr-8 text-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option>All Packages</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Assignee / User</label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-white border border-slate-200 rounded text-xs py-2 pl-3 pr-8 text-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option>All Users</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Department</label>
+                            <input type="text" placeholder="Search Department name" class="w-full bg-white border border-slate-200 rounded text-xs py-2 px-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Location</label>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-white border border-slate-200 rounded text-xs py-2 pl-3 pr-8 text-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option>Select Location</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Search Candidates" class="w-full bg-white border border-slate-200 rounded text-xs py-2 px-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Search Order ID" class="w-full bg-white border border-slate-200 rounded text-xs py-2 px-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Search Email" class="w-full bg-white border border-slate-200 rounded text-xs py-2 px-3 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <div class="relative">
+                                <select class="w-full appearance-none bg-white border border-slate-200 rounded text-xs py-2 pl-3 pr-8 text-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option>Covid 19 Vaccination Status</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs & Candidate List Grid -->
+                <div class="space-y-4">
+                    <div class="flex space-x-6 border-b border-slate-200" id="filter-tabs-container">
+                        <!-- Navigation tabs built dynamically in JS -->
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto overall-screening-scroll">
+                            <table class="w-full text-left border-collapse whitespace-nowrap">
+                                <thead>
+                                    <tr class="border-b border-slate-200 bg-slate-50">
+                                        <th class="px-4 py-3"><input type="checkbox" class="rounded border-slate-300 text-blue-600"></th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Candidate</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Order ID</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Last Run</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Date Added</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Expected End Date</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Created By</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Package</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Status</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider text-center">Health Screening</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider text-center">Staged Check</th>
+                                        <th class="px-4 py-3 text-[10px] font-bold text-blue-800 uppercase tracking-wider">Alerts</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="candidates-table-body" class="divide-y divide-slate-100">
+                                    <!-- Table rows built dynamically in JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Single Candidate Profile Sheet -->
+            <div id="candidate-view" class="hidden w-full max-w-[810px] mx-auto pb-20">
+                <div class="mb-6 flex items-center justify-between">
+                    <button onclick="showHomeView()" class="flex items-center space-x-2 px-4 py-1.5 bg-white border border-slate-200 rounded shadow-sm text-slate-600 hover:bg-slate-50 hover:text-slate-800 font-semibold text-xs transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                </div>
+
+                <!-- Profile Headboard Card -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-start space-x-4">
+                            <!-- Premium User Graphic Icon -->
+                            <div class="w-[60px] h-[60px] shrink-0">
+                                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                                    <path d="M18 18C21.3137 18 24 15.3137 24 12C24 8.68629 21.3137 6 18 6C14.6863 6 12 8.68629 12 12C12 15.3137 14.6863 18 18 18Z" fill="#93C5FD"/>
+                                    <path d="M7.46484 30.0001C7.46484 25.0295 12.1812 21.0001 18.0004 21.0001C23.8196 21.0001 28.5359 25.0295 28.5359 30.0001" fill="#60A5FA"/>
+                                </svg>
+                            </div>
+                            <!-- Metadata Stack -->
+                            <div class="flex flex-col space-y-1.5">
+                                <h1 id="profile-name" class="text-lg font-bold text-slate-800 leading-none">Candidate Name</h1>
+                                <span id="profile-status-badge" class="px-2.5 py-1 rounded text-[10px] font-bold text-white w-[180px] text-center block">Status</span>
+                                <div class="relative w-[180px]">
+                                    <select class="w-full appearance-none bg-white border border-slate-300 rounded text-xs font-semibold text-slate-700 py-1 pl-2 pr-6 focus:outline-none">
+                                        <option>Screening Tags</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 transform -translate-y-1/2 text-slate-500 text-[10px] pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Top Navigation Toolbar -->
+                        <div class="flex items-center space-x-4 text-xs font-semibold text-slate-500">
+                            <button class="flex items-center space-x-1.5 hover:text-blue-600 transition-colors">
+                                <i class="fa-solid fa-link"></i><span>Add New Checks</span>
+                            </button>
+                            <button class="flex items-center space-x-1.5 hover:text-blue-600 transition-colors">
+                                <i class="fa-regular fa-file-lines"></i><span>Documents and Disclosures</span>
+                            </button>
+                            <button class="flex items-center space-x-1.5 hover:text-blue-600 transition-colors">
+                                <i class="fa-solid fa-receipt"></i><span>Cost Summary</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-x-12 gap-y-3 pt-4 border-t border-slate-100">
+                        <div class="grid grid-cols-[140px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Added By</span>
+                            <span class="text-xs font-semibold text-slate-700">Work Validater</span>
+                        </div>
+                        <div class="grid grid-cols-[130px_1fr] items-start">
+                            <span class="text-[11px] text-slate-400 font-medium">Date Of Birth</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-semibold text-slate-700">06/16/XXXX</span>
+                                <button class="text-[10px] font-bold text-blue-600 hover:underline">View</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-[140px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium flex items-center space-x-1">
+                                <span>Assignee</span>
+                                <i class="fa-solid fa-circle-info text-blue-500 text-[10px]"></i>
+                            </span>
+                            <div class="relative w-48">
+                                <select class="w-full appearance-none bg-white border border-slate-300 rounded text-xs font-semibold text-slate-700 py-1 pl-2 pr-6">
+                                    <option>Assignee Added (1)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 transform -translate-y-1/2 text-slate-500 text-[10px] pointer-events-none"></i>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-[130px_1fr] items-start">
+                            <span class="text-[11px] text-slate-400 font-medium flex items-center space-x-1">
+                                <span>Address</span>
+                                <i class="fa-regular fa-copy text-slate-300"></i>
+                            </span>
+                            <span class="text-xs font-semibold text-slate-700">Hill Road, Los Angeles, CA, 90003</span>
+                        </div>
+                        <div class="grid grid-cols-[140px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Package</span>
+                            <span id="profile-package" class="text-xs font-semibold text-slate-700">Empty pkg New</span>
+                        </div>
+                        <div class="grid grid-cols-[130px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Email Address</span>
+                            <span class="text-xs font-semibold text-slate-700 font-mono">candidate@vetty.co</span>
+                        </div>
+                        <div class="grid grid-cols-[140px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Department</span>
+                            <span class="text-xs font-semibold text-slate-700">Talent Acquisition</span>
+                        </div>
+                        <div class="grid grid-cols-[130px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Phone #</span>
+                            <span class="text-xs font-semibold text-slate-700">(222) 222-2222</span>
+                        </div>
+                        <div class="grid grid-cols-[140px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Location</span>
+                            <span class="text-xs font-semibold text-slate-700">New York Clinic Hub</span>
+                        </div>
+                        <div class="grid grid-cols-[130px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Social Security #</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-semibold text-slate-700 font-mono">XXX-XX-2222</span>
+                                <button class="text-[10px] font-bold text-blue-600 hover:underline">View</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-[140px_1fr] items-center">
+                            <span class="text-[11px] text-slate-400 font-medium">Order ID</span>
+                            <span id="profile-order-id" class="text-xs font-bold text-slate-700 font-mono">H9OUK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two-Column Split Section -->
+                <div class="flex items-start justify-between w-full">
+                    
+                    <!-- Left column: ACTIONS & ACTIVITY FEED -->
+                    <div class="w-[286px] space-y-6 shrink-0">
+                        <!-- Actions panel card -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Actions</h3>
+                                <button class="text-[10px] text-slate-400 hover:text-slate-600 transition-colors">More Actions...</button>
+                            </div>
+                            <div class="bg-white rounded-xl border border-[#5ae07d] shadow-sm p-4 h-32 relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-full h-8 bg-[#5ae07d]/20 px-4 flex items-center">
+                                    <span class="text-[10px] font-bold text-white bg-[#5ae07d] px-2 py-0.5 rounded">CLEAR</span>
+                                </div>
+                                <div class="mt-8">
+                                    <h4 class="text-xs font-bold text-slate-800 mb-1">No Issues Were Found</h4>
+                                    <p class="text-[11px] text-slate-500 leading-tight">The screening was completed on 06/15/2026. No issues were found.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Activity Feed tracker -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Activity Feed</h3>
+                                <button class="flex items-center space-x-1 text-[10px] text-blue-500 font-semibold hover:text-blue-700 transition-colors">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                                    <span>Export Activity Feed</span>
+                                </button>
+                            </div>
+                            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 relative">
+                                <!-- Continuous, center-aligned timeline track -->
+                                <div class="absolute left-[26px] top-6 bottom-6 w-0.5 bg-slate-200 z-0"></div>
+                                <div class="space-y-6 relative z-10 w-full">
+                                    <!-- Log item -->
+                                    <div class="flex items-start">
+                                        <div class="w-6 flex justify-center shrink-0 mt-0.5 relative z-10 bg-white">
+                                            <div class="w-3 h-3 rounded-full border-2 border-slate-400 bg-slate-400"></div>
+                                        </div>
+                                        <div class="ml-3 flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="text-[11px] font-bold text-slate-800">Basic Physical Check Complete</div>
+                                                    <div class="text-[10px] text-slate-400">Unable to Verify</div>
+                                                </div>
+                                                <div class="text-[9px] font-semibold text-slate-400">06/15/26</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Log item -->
+                                    <div class="flex items-start">
+                                        <div class="w-6 flex justify-center shrink-0 mt-0.5 relative z-10 bg-white">
+                                            <div class="w-3 h-3 rounded-full border-2 border-[#5ae07d] bg-[#5ae07d]"></div>
+                                        </div>
+                                        <div class="ml-3 flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div class="text-[11px] font-bold text-slate-800 max-w-[160px] leading-tight">The Screening is Complete. No Issues Were Found.</div>
+                                                <div class="text-[9px] font-semibold text-slate-400 mt-0.5">06/15/26</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: HEALTH SCREENING CHECKS -->
+                    <div class="flex-1 ml-6 min-w-[500px]">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Verified Profile</h3>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 relative min-h-[400px]">
+                            
+                            <div class="flex justify-between items-start mb-6">
+                                <h2 class="text-base font-bold text-slate-800">Health Screening Checks</h2>
+                                <div class="flex flex-col items-end space-y-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-[11px] font-bold text-blue-800">Expand All</span>
+                                        <button id="expandToggleBtn" onclick="toggleAllExpand()" class="w-10 h-5 bg-slate-200 rounded-full relative cursor-pointer transition-colors">
+                                            <div id="expandToggleDot" class="w-4 h-4 bg-white rounded-full absolute top-0.5 left-0.5 shadow-sm transition-transform"></div>
+                                        </button>
+                                    </div>
+                                    <div class="flex flex-col items-end relative">
+                                        <div class="relative inline-block text-left">
+                                            <!-- Manage Health Checks Option -->
+                                            <button onclick="toggleManageChecksDropdown()" class="text-blue-600 hover:text-blue-800 font-semibold text-[11px] flex items-center space-x-1 transition-colors group tooltip">
+                                                <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
+                                                <span class="tooltiptext">Make changes to your checks, such as updating the clinic location for all orders, adding or removing screenings, and updating the donor pass duration.</span>
+                                                <span>Manage Health Screening Checks</span>
+                                                <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                                            </button>
+                                            <div id="manageChecksDropdown" class="hidden absolute right-0 mt-2 w-56 rounded border border-slate-200 shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50 py-1">
+                                                <a href="#" class="block px-4 py-2 text-[11px] text-slate-700 hover:bg-slate-50 hover:text-blue-600 font-medium transition-colors">Update Order</a>
+                                                <a href="#" class="block px-4 py-2 text-[11px] text-slate-700 hover:bg-slate-50 hover:text-blue-600 font-medium transition-colors">Update Pass Duration</a>
+                                                <a href="#" class="block px-4 py-2 text-[11px] text-slate-700 hover:bg-slate-50 hover:text-blue-600 font-medium transition-colors">Change Clinic Location for All Orders</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Health Screening Content Tree -->
+                            <div id="health-checks-list" class="space-y-4">
+                                <!-- Built in JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quickview Slide-Out Information Drawer -->
+    <div id="candidateDrawer" class="fixed top-0 right-0 h-full w-[460px] bg-white shadow-2xl border-l border-slate-200 z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="h-16 px-6 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
+            <div>
+                <!-- Dynamic Name renders here -->
+                <h3 id="drawer-candidate-title" class="font-bold text-slate-800 text-base leading-tight"></h3>
+            </div>
+            <button onclick="closeDrawer()" class="w-8 h-8 rounded hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto overall-screening-scroll bg-white p-6 relative">
+            <div id="drawer-body-list" class="space-y-6 relative z-10 w-full">
+                <!-- Clean dynamic list generated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Database and Application Controller -->
+    <script>
+        // Localized Candidate Screening Directory Database (Updated for premium, unified layouts)
+        const candidatesDatabase = [
+            {
+                name: "Debendu Roy",
+                orderId: "H9OUK",
+                lastRun: "06/16/2026",
+                dateAdded: "02/13/2026",
+                expectedEnd: "—",
+                createdBy: "Work Validater",
+                package: "Empty pkg New",
+                status: "Clear",
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [
+                    {
+                        category: "Drug Check",
+                        name: "5 Panel Drug Screen",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Order Created", date: "06/12/2026" },
+                            { status: "Appointment Scheduled", date: "06/13/2026" },
+                            { status: "Collection Completed", date: "06/14/2026" },
+                            { status: "Received at Lab", date: "06/15/2026" },
+                            { status: "Pending MRO Review", date: "06/15/2026" },
+                            { status: "MRO Review - In Progress", date: "06/16/2026" },
+                            { status: "Review Needed", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Titers",
+                        name: "MMR Titer Assessment",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "06/14/2026" },
+                            { status: "Specimen Collected", date: "06/15/2026" },
+                            { status: "Lab Results Received", date: "06/16/2026" },
+                            { status: "Clear", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Basic Physical",
+                        name: "Standard Physical Assessment",
+                        orderStatus: "UnableToVerify",
+                        suborderStatus: "Unable to Verify",
+                        history: [
+                            { status: "Order Created", date: "06/14/2026" },
+                            { status: "Appointment Scheduled", date: "06/15/2026" },
+                            { status: "Provider Issue - Unable to Verify", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Vaccine",
+                        name: "Influenza Vaccine Validation",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "06/14/2026" },
+                            { status: "Document Uploaded", date: "06/15/2026" },
+                            { status: "Clear", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Credentialing",
+                        name: "Identity Verification Check",
+                        orderStatus: "InProgress", // NOT pending candidate (Debendu is overall "Clear")
+                        suborderStatus: "In Progress",
+                        history: [
+                            { status: "Order Created", date: "06/14/2026" },
+                            { status: "Awaiting Verification", date: "06/15/2026" },
+                            { status: "In Progress", date: "06/16/2026" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "Mark Lewis",
+                orderId: "K1MDC",
+                lastRun: "06/16/2026",
+                dateAdded: "02/13/2026",
+                expectedEnd: "—",
+                createdBy: "mrunali Stage...",
+                package: "Executive Clinical Core",
+                status: "COI Expired",
+                stagedCheck: "—",
+                alerts: "Insurance document expired",
+                screenings: [
+                    {
+                        category: "Drug Check",
+                        name: "5 Panel Drug Screen",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "06/10/2026" },
+                            { status: "Appointment Scheduled", date: "06/11/2026" },
+                            { status: "Collection Completed", date: "06/11/2026" },
+                            { status: "Received at Lab", date: "06/12/2026" },
+                            { status: "Pending MRO Review", date: "06/12/2026" },
+                            { status: "Negative Results Confirmed", date: "06/13/2026" },
+                            { status: "Clear", date: "06/13/2026" }
+                        ]
+                    },
+                    {
+                        category: "Titers",
+                        name: "Hepatitis B Titer",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "06/10/2026" },
+                            { status: "Clear", date: "06/12/2026" }
+                        ]
+                    },
+                    {
+                        category: "Credentialing",
+                        name: "License Authenticity Audit",
+                        orderStatus: "InProgress", // NOT pending candidate (Mark is overall "COI Expired")
+                        suborderStatus: "In Progress",
+                        history: [
+                            { status: "Audit Initiated", date: "06/12/2026" },
+                            { status: "In Progress", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Vaccine",
+                        name: "Tdap Vaccination Record Check",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Record Submitted", date: "06/11/2026" },
+                            { status: "Review Needed", date: "06/16/2026" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "Depdedentflow Test",
+                orderId: "AYWT4",
+                lastRun: "06/16/2026",
+                dateAdded: "02/12/2026",
+                expectedEnd: "—",
+                createdBy: "mrunali Stage...",
+                package: "Standard Care Pa...",
+                status: "In Progress",
+                stagedCheck: "Stage1",
+                alerts: "Donor Pass Expired",
+                screenings: [
+                    {
+                        category: "Drug Check",
+                        name: "5 Panel Drug Screen",
+                        orderStatus: "InProgress", // NOT pending candidate (overall status "In Progress")
+                        suborderStatus: "In Progress",
+                        history: [
+                            { status: "Order Created", date: "06/12/2026" },
+                            { status: "Appointment Scheduled", date: "06/13/2026" },
+                            { status: "Collection Completed", date: "06/14/2026" },
+                            { status: "Received at Lab", date: "06/15/2026" },
+                            { status: "In Progress", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Titers",
+                        name: "Varicella Titer",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Specimen Received", date: "06/14/2026" },
+                            { status: "Clear", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Basic Physical",
+                        name: "Standard Ergonomic Lift Test",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Appointment Completed", date: "06/15/2026" },
+                            { status: "Clear", date: "06/16/2026" }
+                        ]
+                    },
+                    {
+                        category: "Vaccine",
+                        name: "COVID-19 Booster Validation",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Certificate Uploaded", date: "06/15/2026" },
+                            { status: "Review Needed", date: "06/16/2026" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "Jessica Taylor",
+                orderId: "B7V9P",
+                lastRun: "06/17/2026",
+                dateAdded: "06/10/2026",
+                expectedEnd: "06/20/2026",
+                createdBy: "System Auto",
+                package: "Standard Driver Validation",
+                status: "Pending Candidate", // CAN be pending candidate
+                stagedCheck: "Stage2",
+                alerts: "—",
+                screenings: [
+                    {
+                        category: "Drug Check",
+                        name: "5 Panel Drug Screen",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "06/10/2026" },
+                            { status: "Appointment Scheduled", date: "06/11/2026" },
+                            { status: "Collection Completed", date: "06/11/2026" },
+                            { status: "Received at Lab", date: "06/12/2026" },
+                            { status: "Clear", date: "06/14/2026" }
+                        ]
+                    },
+                    {
+                        category: "Titers",
+                        name: "Measles Titer Analysis",
+                        orderStatus: "PendingCandidate",
+                        suborderStatus: "Pending Candidate",
+                        history: [
+                            { status: "Order Setup", date: "06/11/2026" },
+                            { status: "Pending Candidate", date: "06/17/2026" }
+                        ]
+                    },
+                    {
+                        category: "Basic Physical",
+                        name: "Visual Acuity Test",
+                        orderStatus: "PendingCandidate",
+                        suborderStatus: "Pending Candidate",
+                        history: [
+                            { status: "Pending Candidate", date: "06/17/2026" }
+                        ]
+                    },
+                    {
+                        category: "Vaccine",
+                        name: "Meningococcal Vaccine Record",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Uploaded Scan", date: "06/13/2026" },
+                            { status: "Review Needed", date: "06/17/2026" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "David Miller",
+                orderId: "M2QXC",
+                lastRun: "06/17/2026",
+                dateAdded: "05/28/2026",
+                expectedEnd: "—",
+                createdBy: "Work Validater",
+                package: "Clinical Specialist Pack",
+                status: "Clear",
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [
+                    {
+                        category: "Drug Check",
+                        name: "5 Panel Drug Screen",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "05/28/2026" },
+                            { status: "Appointment Scheduled", date: "05/28/2026" },
+                            { status: "Collection Completed", date: "05/29/2026" },
+                            { status: "Received at Lab", date: "05/29/2026" },
+                            { status: "Negative Results Confirmed", date: "05/30/2026" },
+                            { status: "Clear", date: "05/30/2026" }
+                        ]
+                    },
+                    {
+                        category: "Titers",
+                        name: "Mumps Titer Screen",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Lab Verified", date: "05/29/2026" },
+                            { status: "Clear", date: "05/31/2026" }
+                        ]
+                    },
+                    {
+                        category: "Basic Physical",
+                        name: "Clinical Fitness Evaluation",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Evaluated", date: "05/30/2026" },
+                            { status: "Clear", date: "06/01/2026" }
+                        ]
+                    },
+                    {
+                        category: "Vaccine",
+                        name: "Varicella Vaccine Verification",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Document Sent", date: "05/30/2026" },
+                            { status: "Review Needed", date: "06/17/2026" }
+                        ]
+                    },
+                    {
+                        category: "Credentialing",
+                        name: "OIG Exclusion List Audit",
+                        orderStatus: "InProgress", // NOT pending candidate
+                        suborderStatus: "In Progress",
+                        history: [
+                            { status: "Search Initiated", date: "06/15/2026" },
+                            { status: "In Progress", date: "06/17/2026" }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "Marla Calls",
+                orderId: "—",
+                lastRun: "—",
+                dateAdded: "06/16/2026",
+                expectedEnd: "—",
+                createdBy: "kajalstreamliner...",
+                package: "Criminal checks 99",
+                status: "Pending Candidate",
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [] // Keep empty state fallback intact
+            },
+            {
+                name: "Hubert CFAPITEST",
+                orderId: "—",
+                lastRun: "—",
+                dateAdded: "06/16/2026",
+                expectedEnd: "—",
+                createdBy: "kajalstreamliner...",
+                package: "Empty pkg",
+                status: "Pending Candidate",
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [] // Keep empty state fallback intact
+            },
+            {
+                name: "Ff B",
+                orderId: "YWYRY",
+                lastRun: "06/16/2026",
+                dateAdded: "06/16/2026",
+                expectedEnd: "—",
+                createdBy: "kajalstreamliner...",
+                package: "Empty pkg",
+                status: "In Progress",
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [] // Keep empty state fallback intact
+            },
+            {
+                name: "Chris Woakes",
+                orderId: "BDJOJ",
+                lastRun: "06/12/2026",
+                dateAdded: "06/12/2026",
+                expectedEnd: "06/20/2026",
+                createdBy: "Work Validater",
+                package: "Package Price Trans...",
+                status: "In Progress",
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [] // Keep empty state fallback intact
+            },
+            {
+                name: "Robert Hill",
+                orderId: "QPAUW",
+                lastRun: "06/15/2026",
+                dateAdded: "06/12/2026",
+                expectedEnd: "06/13/2026",
+                createdBy: "Work Validater",
+                package: "Package Price Trans...",
+                status: "Review Needed", // Added full screenings matching "Review Needed" to fix layout requirement
+                stagedCheck: "—",
+                alerts: "—",
+                screenings: [
+                    {
+                        category: "Drug Check",
+                        name: "5 Panel Drug Screen",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Order Created", date: "06/12/2026" },
+                            { status: "Appointment Scheduled", date: "06/12/2026" },
+                            { status: "Collection Completed", date: "06/13/2026" },
+                            { status: "Received at Lab", date: "06/14/2026" },
+                            { status: "Pending MRO Review", date: "06/15/2026" },
+                            { status: "MRO Review - In Progress", date: "06/15/2026" },
+                            { status: "Review Needed", date: "06/15/2026" }
+                        ]
+                    },
+                    {
+                        category: "Titers",
+                        name: "MMR Titer Assessment",
+                        orderStatus: "Clear",
+                        suborderStatus: "Clear",
+                        history: [
+                            { status: "Order Created", date: "06/12/2026" },
+                            { status: "Clear", date: "06/14/2026" }
+                        ]
+                    },
+                    {
+                        category: "Vaccine",
+                        name: "Hepatitis A Vaccine Validation",
+                        orderStatus: "ReviewNeeded",
+                        suborderStatus: "Review Needed",
+                        history: [
+                            { status: "Document Sent", date: "06/12/2026" },
+                            { status: "Review Needed", date: "06/15/2026" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let currentActiveCandidate = null;
+        let allExpanded = false;
+        let categoryCollapseState = {}; 
+        let currentFilterStatus = "All";
+
+        // Global status color mapper
+        const statusColorMap = {
+            "Clear": "bg-[#5ae07d]",
+            "ReviewNeeded": "bg-[#f59e0b]",
+            "Review Needed": "bg-[#f59e0b]",
+            "UnableToVerify": "bg-[#64748b]",
+            "Unable to Verify": "bg-[#64748b]",
+            "PendingCandidate": "bg-[#9ca3af]",
+            "Pending Candidate": "bg-[#9ca3af]",
+            "InProgress": "bg-[#2563eb]",
+            "In Progress": "bg-[#2563eb]",
+            "COIExpired": "bg-[#ef4444]",
+            "COI Expired": "bg-[#ef4444]",
+            "Alerts": "bg-[#ef4444]"
+        };
+
+        const statusDotMap = {
+            "Clear": "border-[#5ae07d] bg-[#5ae07d]",
+            "ReviewNeeded": "border-[#f59e0b] bg-[#f59e0b]",
+            "Review Needed": "border-[#f59e0b] bg-[#f59e0b]",
+            "UnableToVerify": "border-[#64748b] bg-[#64748b]",
+            "Unable to Verify": "border-[#64748b] bg-[#64748b]",
+            "PendingCandidate": "border-[#9ca3af] bg-[#9ca3af]",
+            "Pending Candidate": "border-[#9ca3af] bg-[#9ca3af]",
+            "InProgress": "border-[#2563eb] bg-[#2563eb]",
+            "In Progress": "border-[#2563eb] bg-[#2563eb]",
+            "COIExpired": "border-[#ef4444] bg-[#ef4444]",
+            "COI Expired": "border-[#ef4444] bg-[#ef4444]",
+            "Alerts": "border-[#ef4444] bg-[#ef4444]",
+            "default": "border-blue-500 bg-blue-500"
+        };
+
+        function toTitleCase(str) {
+            return str.toLowerCase().split(' ').map(function(word) {
+                return (word.charAt(0).toUpperCase() + word.slice(1));
+            }).join(' ');
+        }
+
+        function initDashboard() {
+            renderFilterTabs();
+            renderTable();
+        }
+
+        function setFilter(status) {
+            currentFilterStatus = status;
+            renderFilterTabs();
+            renderTable();
+        }
+
+        function renderFilterTabs() {
+            const tabsContainer = document.getElementById('filter-tabs-container');
+            const counts = { "All": 0, "Pending Candidate": 0, "In Progress": 0, "Review Needed": 0, "Ready For Onboarding": 0, "Alerts": 0 };
+            
+            candidatesDatabase.forEach(c => {
+                counts["All"]++;
+                if(c.status === "Pending Candidate") counts["Pending Candidate"]++;
+                if(c.status === "In Progress") counts["In Progress"]++;
+                if(c.status === "Review Needed") counts["Review Needed"]++;
+                if(c.status === "Ready For Onboarding" || c.status === "Clear") counts["Ready For Onboarding"]++;
+                if(c.alerts !== "—") counts["Alerts"]++;
+            });
+
+            const tabs = [
+                { id: "All", label: `All Candidates (${counts["All"]})` },
+                { id: "Pending Candidate", label: `Pending Candidate (${counts["Pending Candidate"]})` },
+                { id: "In Progress", label: `Check In Progress (${counts["In Progress"]})` },
+                { id: "Review Needed", label: `Review Needed (${counts["Review Needed"]})` },
+                { id: "Ready For Onboarding", label: `Ready For Onboarding (${counts["Ready For Onboarding"]})` },
+                { id: "Alerts", label: `Alerts (${counts["Alerts"]})` }
+            ];
+
+            tabsContainer.innerHTML = '';
+            tabs.forEach(tab => {
+                const isActive = currentFilterStatus === tab.id;
+                const borderClass = isActive ? 'border-blue-600 border-b-2' : 'border-transparent hover:border-slate-300';
+                const textClass = isActive ? 'text-blue-600 font-bold' : 'text-slate-500 font-semibold hover:text-slate-700';
+                
+                tabsContainer.innerHTML += `
+                    <button onclick="setFilter('${tab.id}')" class="pb-3 text-xs tracking-wide transition-colors ${borderClass} ${textClass}">
+                        ${tab.label}
+                    </button>
+                `;
+            });
+        }
+
+        // Resolves unified Technique 3 (Medical Icon-Cluster Badge) for all candidates with screenings
+        function getHealthScreeningCellContent(candidate, index) {
+            if (!candidate.screenings || candidate.screenings.length === 0) {
+                // FALLBACK PLACEHOLDER (Candidates with no screenings show a clean muted dash)
+                return `<div class="text-center"><span class="text-slate-300 font-semibold text-xs select-none">—</span></div>`;
+            }
+
+            const totalChecks = candidate.screenings.length;
+
+            // Build dynamic colored icons depending on the checks present in the candidate's pack
+            let iconElementsHtml = "";
+            candidate.screenings.forEach(screen => {
+                let checkColor = "text-[#5ae07d]"; // default clear green
+                if(screen.orderStatus === "ReviewNeeded" || screen.orderStatus === "Review Needed") {
+                    checkColor = "text-[#f59e0b]"; // review needed amber
+                } else if(screen.orderStatus === "InProgress" || screen.orderStatus === "In Progress" || screen.orderStatus === "UnableToVerify" || screen.orderStatus === "Unable to Verify") {
+                    checkColor = "text-[#2563eb]"; // in progress blue
+                } else if(screen.orderStatus === "PendingCandidate" || screen.orderStatus === "Pending Candidate") {
+                    checkColor = "text-[#9ca3af]"; // pending candidate gray
+                }
+
+                if(screen.category === "Drug Check") {
+                    iconElementsHtml += `<i class="fa-solid fa-capsules ${checkColor} text-[11px]" title="Drug Check: ${screen.suborderStatus}"></i>`;
+                } else if(screen.category === "Titers") {
+                    iconElementsHtml += `<i class="fa-solid fa-vials ${checkColor} text-[11px]" title="Titers: ${screen.suborderStatus}"></i>`;
+                } else if(screen.category === "Basic Physical") {
+                    iconElementsHtml += `<i class="fa-solid fa-heart-pulse ${checkColor} text-[11px]" title="Physical Assessment: ${screen.suborderStatus}"></i>`;
+                } else if(screen.category === "Vaccine") {
+                    iconElementsHtml += `<i class="fa-solid fa-syringe ${checkColor} text-[11px]" title="Vaccine: ${screen.suborderStatus}"></i>`;
+                } else {
+                    iconElementsHtml += `<i class="fa-solid fa-shield-halved ${checkColor} text-[11px]" title="Verification: ${screen.suborderStatus}"></i>`;
+                }
+            });
+
+            // Return premium Medical Icon-Cluster trigger pill uniformly
+            return `
+                <div class="flex items-center justify-center">
+                    <button onclick="openDrawerFromTable(${index})" class="inline-flex items-center space-x-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 shadow-sm transition-all duration-200 group">
+                        <div class="flex items-center space-x-1.5">
+                            ${iconElementsHtml}
+                        </div>
+                        <span class="text-[9px] font-bold text-slate-500 border-l border-slate-200 pl-2">${totalChecks} Screenings</span>
+                        <i class="fa-solid fa-chevron-right text-slate-400 text-[8px] group-hover:text-blue-500 transition-colors"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('candidates-table-body');
+            tbody.innerHTML = '';
+
+            const filteredData = candidatesDatabase.filter(c => {
+                if (currentFilterStatus === "All") return true;
+                if (currentFilterStatus === "Alerts") return c.alerts !== "—";
+                if (currentFilterStatus === "Ready For Onboarding") return c.status === "Clear" || c.status === "Ready For Onboarding";
+                return c.status === currentFilterStatus;
+            });
+
+            filteredData.forEach((candidate, index) => {
+                let statusBadgeColor = statusColorMap[candidate.status] || "bg-slate-500";
+                let alertsText = candidate.alerts === "—" ? "—" : `<span class="text-red-500">${candidate.alerts}</span>`;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/50 transition-colors";
+                tr.innerHTML = `
+                    <td class="px-4 py-3"><input type="checkbox" class="rounded border-slate-300 text-blue-600"></td>
+                    <td class="px-4 py-3 text-xs font-bold text-blue-600 cursor-pointer hover:underline" onclick="openCandidateProfile(${index}, true)">${candidate.name}</td>
+                    <td class="px-4 py-3 text-[11px] font-semibold text-slate-500 font-mono">${candidate.orderId}</td>
+                    <td class="px-4 py-3 text-[11px] font-semibold text-slate-600">${candidate.lastRun}</td>
+                    <td class="px-4 py-3 text-[11px] font-semibold text-slate-600">${candidate.dateAdded}</td>
+                    <td class="px-4 py-3 text-[11px] font-semibold text-slate-600">${candidate.expectedEnd}</td>
+                    <td class="px-4 py-3 text-[11px] font-medium text-slate-500">${candidate.createdBy}</td>
+                    <td class="px-4 py-3 text-[11px] font-medium text-slate-500">${candidate.package}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 text-[10px] font-bold text-white rounded shadow-sm ${statusBadgeColor}">${candidate.status.toUpperCase()}</span>
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        ${getHealthScreeningCellContent(candidate, index)}
+                    </td>
+                    <td class="px-4 py-3 text-[11px] font-medium text-slate-600 text-center">${candidate.stagedCheck}</td>
+                    <td class="px-4 py-3 text-[10px] font-semibold">${alertsText}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openCandidateProfile(originalIndex, isFromFilteredTable = false) {
+            let candidate;
+            if(isFromFilteredTable) {
+                const filteredData = candidatesDatabase.filter(c => {
+                    if (currentFilterStatus === "All") return true;
+                    if (currentFilterStatus === "Alerts") return c.alerts !== "—";
+                    if (currentFilterStatus === "Ready For Onboarding") return c.status === "Clear" || c.status === "Ready For Onboarding";
+                    return c.status === currentFilterStatus;
+                });
+                candidate = filteredData[originalIndex];
+            } else {
+                candidate = candidatesDatabase[originalIndex];
+            }
+
+            currentActiveCandidate = candidate;
+            
+            let tagText = candidate.status;
+            if(candidate.status === "Clear" || candidate.status === "Ready For Onboarding") {
+                tagText = "Checks Complete - Clear";
+            }
+            let color = statusColorMap[candidate.status] || "bg-slate-500";
+            
+            document.getElementById('profile-name').innerText = candidate.name;
+            const badge = document.getElementById('profile-status-badge');
+            badge.className = `px-2.5 py-1 rounded text-[10px] font-bold text-white w-[180px] text-center block ${color}`;
+            badge.innerText = tagText;
+
+            document.getElementById('profile-package').innerText = candidate.package;
+            document.getElementById('profile-order-id').innerText = candidate.orderId;
+
+            categoryCollapseState = {};
+            allExpanded = false;
+            updateToggleUI();
+            
+            buildHealthChecksList('health-checks-list');
+
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('candidate-view').classList.remove('hidden');
+            
+            document.getElementById('home-header-title').classList.add('hidden');
+            document.getElementById('candidate-header-title').classList.remove('hidden');
+        }
+
+        function showHomeView() {
+            document.getElementById('candidate-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            
+            document.getElementById('candidate-header-title').classList.add('hidden');
+            document.getElementById('home-header-title').classList.remove('hidden');
+            
+            closeDrawer();
+        }
+
+        function buildHealthChecksList(containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if(!currentActiveCandidate) return;
+
+            // Handle empty/unconfigured state
+            if(!currentActiveCandidate.screenings || currentActiveCandidate.screenings.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-16 text-center">
+                        <div class="w-12 h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 mb-4 shadow-sm">
+                            <i class="fa-solid fa-ban text-sm text-slate-400"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-700 mb-1">No Health Screenings Required</h4>
+                        <p class="text-[11px] text-slate-400 max-w-[280px] leading-relaxed">Health screening checks are not configured or required for this candidate's assigned package.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const screenings = currentActiveCandidate.screenings;
+            
+            const categories = {};
+            screenings.forEach(s => {
+                if(!categories[s.category]) categories[s.category] = [];
+                categories[s.category].push(s);
+            });
+
+            for (const cat in categories) {
+                if (categoryCollapseState[cat] === undefined) {
+                    categoryCollapseState[cat] = allExpanded;
+                }
+                
+                const listItems = categories[cat];
+                let catOverallStatus = "Clear";
+                let catBadgeColor = statusColorMap["Clear"];
+                
+                if (listItems.some(s => s.orderStatus === "ReviewNeeded")) { catOverallStatus = "Review Needed"; catBadgeColor = statusColorMap["ReviewNeeded"]; }
+                if (listItems.some(s => s.orderStatus === "InProgress")) { catOverallStatus = "In Progress"; catBadgeColor = statusColorMap["InProgress"]; }
+                if (listItems.some(s => s.orderStatus === "PendingCandidate")) { catOverallStatus = "Pending Candidate"; catBadgeColor = statusColorMap["PendingCandidate"]; }
+                if (listItems.some(s => s.orderStatus === "UnableToVerify")) { catOverallStatus = "Unable to Verify"; catBadgeColor = statusColorMap["UnableToVerify"]; }
+
+                const isExpanded = categoryCollapseState[cat];
+                const chevronClass = isExpanded ? 'fa-chevron-up' : 'fa-chevron-down';
+                
+                let catDate = '—';
+                if(listItems[0].history && listItems[0].history.length > 0) {
+                    catDate = listItems[0].history[listItems[0].history.length - 1].date;
+                }
+
+                const catDiv = document.createElement("div");
+                catDiv.className = "mb-4 w-full";
+                
+                const titleCasedCat = toTitleCase(cat);
+
+                let html = `
+                    <div onclick="toggleCategoryNode('${cat}')" class="flex items-center justify-between py-2.5 cursor-pointer hover:bg-slate-50/50 select-none border-b border-slate-100">
+                        <div class="flex items-center space-x-2">
+                            <h5 class="font-bold text-slate-700 text-[11px]">${titleCasedCat}</h5>
+                            <i class="fa-solid ${chevronClass} text-slate-400 text-[10px]"></i>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold text-white ${catBadgeColor}">${catOverallStatus}</span>
+                            <span class="text-[9px] font-semibold text-slate-400 mt-0.5">${catDate}</span>
+                        </div>
+                    </div>
+                `;
+
+                if(isExpanded) {
+                    html += `
+                    <div class="mt-3 w-full">
+                        <div class="w-full text-center text-[11px] font-semibold text-slate-600 mb-3 block">This check is ${catOverallStatus}</div>
+                    `;
+
+                    listItems.forEach((screen, sIdx) => {
+                        let subBadge = statusColorMap[screen.orderStatus] || statusColorMap["Clear"];
+                        const checkId = `${screen.category}-${screen.name}`;
+                        
+                        if (categoryCollapseState[checkId] === undefined) {
+                            categoryCollapseState[checkId] = allExpanded;
+                        }
+                        const isSubExpanded = categoryCollapseState[checkId];
+                        const subChev = isSubExpanded ? 'fa-chevron-up' : 'fa-chevron-down';
+
+                        let screenDate = '—';
+                        if(screen.history && screen.history.length > 0) {
+                            screenDate = screen.history[screen.history.length - 1].date;
+                        }
+
+                        html += `
+                        <div class="mb-3 w-full">
+                            <div onclick="toggleCategoryNode('${checkId}')" class="flex items-center justify-between py-1.5 cursor-pointer hover:bg-slate-50/50">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-slate-600 text-[11px]">${screen.name}</span>
+                                    <i class="fa-solid ${subChev} text-slate-300 text-[9px]"></i>
+                                </div>
+                                <div class="flex flex-col items-end">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold text-white ${subBadge}">${screen.suborderStatus}</span>
+                                    <span class="text-[8px] font-semibold text-slate-400 mt-0.5">${screenDate}</span>
+                                </div>
+                            </div>
+                        `;
+
+                        if(isSubExpanded && screen.history && screen.history.length > 0) {
+                            html += `
+                            <div class="mt-4 px-2 w-full relative">
+                                <div class="relative w-full pl-6 py-2">
+                                    <!-- Center-aligned timeline track line -->
+                                    <div class="absolute left-[7px] top-[14px] bottom-[14px] w-0.5 bg-slate-200 z-0"></div>
+                                    <div class="space-y-6 relative z-10 w-full">
+                            `;
+
+                            const histArr = [...screen.history].reverse();
+                            
+                            histArr.forEach((h, hIdx) => {
+                                let dotClass = statusDotMap[h.status] || statusDotMap[screen.orderStatus] || statusDotMap["default"];
+                                if(h.status === "Clear") dotClass = statusDotMap["Clear"];
+                                if(h.status.includes("Created") || h.status.includes("Completed") || h.status.includes("Received")) dotClass = "border-[#2563eb] bg-[#2563eb]";
+
+                                html += `
+                                <div class="flex items-center justify-between w-full relative">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-4 flex justify-center shrink-0 absolute -left-[23px]">
+                                            <div class="w-[9px] h-[9px] rounded-full border-[1.5px] bg-white ring-2 ring-white z-10 ${dotClass}"></div>
+                                        </div>
+                                        <span class="text-[10px] font-bold text-slate-700">${h.status}</span>
+                                    </div>
+                                    <span class="text-[9px] font-semibold text-slate-400 shrink-0">${h.date}</span>
+                                </div>
+                                `;
+                            });
+
+                            html += `
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                        }
+
+                        html += `</div>`;
+                    });
+
+                    html += `</div>`;
+                }
+
+                catDiv.innerHTML = html;
+                container.appendChild(catDiv);
+            }
+        }
+
+        function toggleCategoryNode(id) {
+            categoryCollapseState[id] = !categoryCollapseState[id];
+            
+            if(!document.getElementById('candidate-view').classList.contains('hidden')) {
+                buildHealthChecksList('health-checks-list');
+            }
+            if(!document.getElementById('candidateDrawer').classList.contains('translate-x-full')) {
+                buildHealthChecksList('drawer-body-list');
+            }
+        }
+
+        function toggleAllExpand() {
+            allExpanded = !allExpanded;
+            for (let key in categoryCollapseState) {
+                categoryCollapseState[key] = allExpanded;
+            }
+            updateToggleUI();
+            
+            if(!document.getElementById('candidate-view').classList.contains('hidden')) {
+                buildHealthChecksList('health-checks-list');
+            }
+            if(!document.getElementById('candidateDrawer').classList.contains('translate-x-full')) {
+                buildHealthChecksList('drawer-body-list');
+            }
+        }
+
+        function updateToggleUI() {
+            const toggleBg = document.getElementById('expandToggleBtn');
+            const toggleDot = document.getElementById('expandToggleDot');
+            
+            if(allExpanded) {
+                toggleBg.classList.replace('bg-slate-200', 'bg-blue-600');
+                toggleDot.classList.add('translate-x-5');
+            } else {
+                toggleBg.classList.replace('bg-blue-600', 'bg-slate-200');
+                toggleDot.classList.remove('translate-x-5');
+            }
+        }
+
+        function toggleManageChecksDropdown() {
+            const dropdown = document.getElementById('manageChecksDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Activates the drawer triggered from custom Icon-Cluster click
+        function openDrawerFromTable(originalIndex) {
+             const filteredData = candidatesDatabase.filter(c => {
+                if (currentFilterStatus === "All") return true;
+                if (currentFilterStatus === "Alerts") return c.alerts !== "—";
+                if (currentFilterStatus === "Ready For Onboarding") return c.status === "Clear" || c.status === "Ready For Onboarding";
+                return c.status === currentFilterStatus;
+            });
+            currentActiveCandidate = filteredData[originalIndex];
+            
+            document.getElementById('drawer-candidate-title').innerText = currentActiveCandidate.name;
+            
+            categoryCollapseState = {};
+            allExpanded = false; 
+            
+            buildHealthChecksList('drawer-body-list');
+            
+            document.getElementById('candidateDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            document.getElementById('candidateDrawer').classList.add('translate-x-full');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('#manageChecksDropdown') && !event.target.closest('button[onclick="toggleManageChecksDropdown()"]')) {
+                const manageDrop = document.getElementById('manageChecksDropdown');
+                if(manageDrop && !manageDrop.classList.contains('hidden')) {
+                    manageDrop.classList.add('hidden');
+                }
+            }
+        }
+
+        window.onload = function () {
+            initDashboard();
+        }
+    </script>
+</body>
+</html>
